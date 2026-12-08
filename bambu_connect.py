@@ -2,12 +2,12 @@
 # requires-python = ">=3.12"
 #
 # [tool.orcaslicer.plugin]
-# name = "Bambu Connect"
+# name = "Handoff for Bambu Connect"
 # description = "Slices the current plate and opens it in Bambu Connect, ready to print on a Bambu Lab printer."
 # author = "Beiri"
 # version = "0.1.0"
 # ///
-"""Send to Bambu Connect: an OrcaSlicer plugin.
+"""Handoff for Bambu Connect: an OrcaSlicer plugin.
 
 One Script action, "Send to Bambu Connect", slices the current plate, exports it as a sliced
 ``.gcode.3mf`` into the plugin's private storage folder, and opens Bambu Connect's import URL::

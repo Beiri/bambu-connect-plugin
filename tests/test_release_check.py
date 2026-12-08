@@ -8,7 +8,7 @@ HEADER = """# /// script
 # requires-python = ">=3.12"
 #
 # [tool.orcaslicer.plugin]
-# name = "Bambu Connect"
+# name = "Handoff for Bambu Connect"
 # description = "Does things."
 # author = "Me"
 # version = "1.2.3"
@@ -19,7 +19,7 @@ import orca
 
 def test_reads_plugin_table():
     assert rc.plugin_metadata(HEADER) == {
-        "name": "Bambu Connect",
+        "name": "Handoff for Bambu Connect",
         "description": "Does things.",
         "author": "Me",
         "version": "1.2.3",

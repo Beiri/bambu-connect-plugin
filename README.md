@@ -1,8 +1,8 @@
-# Bambu Connect plugin for OrcaSlicer
+# Handoff for Bambu Connect
 
-Send the plate you sliced in [OrcaSlicer](https://www.orcaslicer.com) straight to
-[Bambu Connect](https://wiki.bambulab.com/en/software/bambu-connect), and print it on a Bambu Lab
-printer in one click.
+An [OrcaSlicer](https://www.orcaslicer.com) plugin that sends the plate you sliced straight to
+[Bambu Connect](https://wiki.bambulab.com/en/software/bambu-connect), so you can print it on a Bambu
+Lab printer in one click.
 
 Bambu Lab printers running authorization-control firmware accept jobs from third-party slicers only
 through Bambu Connect. Without this plugin you export a `.gcode.3mf`, open Bambu Connect and import the
@@ -77,7 +77,7 @@ Right-click a favorite to move or unpin it. The bar holds up to 10 favorites.
 
 ## Settings
 
-Open **File › Plugins › Bambu Connect › Config**.
+Open **File › Plugins › Handoff for Bambu Connect › Config**.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ OrcaSlicer asks for these permissions again after every plugin update.
   so you can still import it by hand in Bambu Connect.
 - **"OrcaSlicer asked whether this plugin may slice and export for you"**: answer **Yes** in the
   prompt, then run the action again. You can also review the grants in **File › Plugins ›
-  Bambu Connect › Permissions**.
+  Handoff for Bambu Connect › Permissions**.
 - **"The current plate has nothing to print"**: the current plate is empty. Select the plate that holds
   your model.
 - **Slicing failed**: the message gives OrcaSlicer's reason. Fix the plate as you would before

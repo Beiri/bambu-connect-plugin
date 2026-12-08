@@ -16,7 +16,7 @@ In Bambu Connect you choose the printer and start the print.
 
 ## How to use
 
-1. Subscribe here, then in OrcaSlicer open **File › Plugins**, click **Refresh**, and tick **Activate** for Bambu Connect.
+1. Subscribe here, then in OrcaSlicer open **File › Plugins**, click **Refresh**, and tick **Activate** for **Handoff for Bambu Connect**.
 2. When OrcaSlicer asks for the plugin's permissions, answer **Yes**.
 3. Arrange your plate, then run **Send to Bambu Connect**, either from **File › Plugins** or from a **Speed Dial** favorite (open the Speed Dial with Space, search for `bambu`, and click the bookmark icon to pin it).
 4. Bambu Connect opens with your job. Choose the printer and print.
@@ -34,7 +34,7 @@ These are the smallest grants OrcaSlicer offers for the job today. No OrcaSlicer
 
 ## Settings
 
-Find these under **File › Plugins › Bambu Connect › Config**:
+Find these under **File › Plugins › Handoff for Bambu Connect › Config**:
 
 - `warn_non_bambu_printer` (on by default): asks before sending a plate sliced for a printer that isn't a Bambu Lab model.
 - `keep_exports` (10 by default): how many exported files to keep. Older ones are deleted automatically.
