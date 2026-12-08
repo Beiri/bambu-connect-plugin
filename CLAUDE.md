@@ -40,7 +40,8 @@ The local Python may be older than OrcaSlicer's embedded 3.12, and CI runs 3.12.
 ## Rules
 
 - **Never rename** the capability `"Send to Bambu Connect"` or the file `bambu_connect.py`: they are
-  identities for users' config, grants and the local plugin key. Tests guard the name.
+  identities for users' config, grants and the local plugin key. Tests guard the name. The manifest
+  `name` ("Handoff for Bambu Connect") is only a display label and may change; don't make it Bambu Lab's bare product name.
 - **Standard library only.** No dependencies in the header.
 - **Minimal permissions.** They are declared only in `register_capabilities()`: today `tools=True`
   and one opener executable. Every new permission re-prompts every user, so justify it in the PR and

@@ -28,6 +28,8 @@ user's installation, so these rules apply:
   config and permission grants all refer to it. A test guards this.
 - **Never rename the file** `bambu_connect.py`. Its stem is the plugin key, which names the plugin's
   storage folder.
+- **The manifest `name` may change.** It is only the label in File › Plugins. Keep it distinct from
+  Bambu Lab's product names, so the plugin isn't mistaken for their app.
 - **Keep the plugin to Python's standard library.** Plugins share one interpreter, and dependencies
   slow down installation.
 - **Ask for as little permission as possible.** Every new permission becomes a new prompt for every

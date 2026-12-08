@@ -12,7 +12,7 @@ labels: bug
 
 - Operating system:
 - OrcaSlicer version (Help › About):
-- Plugin version (File › Plugins › Bambu Connect):
+- Plugin version (File › Plugins › Handoff for Bambu Connect):
 - Bambu Connect version:
 - Printer model and the OrcaSlicer printer profile:
 
