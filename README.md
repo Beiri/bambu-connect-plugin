@@ -50,11 +50,30 @@ again after each update. Read what they allow, then answer **Yes** if you're hap
 
 1. Select a Bambu Lab printer profile, arrange your plate and pick the plate you want to print.
 2. Run **Send to Bambu Connect**, either from **File › Plugins** (select the action, then **Run**) or
-   from a **Speed Dial** button. Pinning the action to Speed Dial is the quickest way.
+   from a favorite in the **Speed Dial**. Pinning the action to the Speed Dial is the quickest way:
+   see [below](#pin-it-to-the-speed-dial).
 3. Bambu Connect opens with the job. Choose the printer and print.
 
 If the project has several plates, the job is named after the project and the plate, for example
 `Benchy - Plate 2`.
+
+### Pin it to the Speed Dial
+
+The Speed Dial is OrcaSlicer's action launcher. A pinned action sits in its favorites bar, one key away.
+
+1. Open the Speed Dial: press **Space** in the main window, or choose **Open Speed Dial** from the
+   menu (**File** on macOS, the title-bar menu on Windows and Linux).
+2. Type `bambu`. **Send to Bambu Connect** appears under **Plugins**.
+3. Click the bookmark icon on its row, or select the row and press **Ctrl+B** (**⌘B** on macOS). The
+   action joins the favorites bar at the top of the Speed Dial.
+
+From then on, open the Speed Dial and click the tile, or press **Alt** (**⌥** on macOS) with the number
+shown on the tile, for example **Alt+1** for the first favorite. The first time, OrcaSlicer asks
+whether to run the plugin. Tick **Don't ask again for this action** to skip that question later.
+
+If **Space** does nothing, a text field or button has the focus: click the 3D view and press it again.
+The key can also be turned off in **Preferences**, under **Open the Speed Dial from the keyboard**.
+Right-click a favorite to move or unpin it. The bar holds up to 10 favorites.
 
 ## Settings
 

@@ -18,7 +18,7 @@ In Bambu Connect you choose the printer and start the print.
 
 1. Subscribe here, then in OrcaSlicer open **File › Plugins**, click **Refresh**, and tick **Activate** for Bambu Connect.
 2. When OrcaSlicer asks for the plugin's permissions, answer **Yes**.
-3. Arrange your plate, then run **Send to Bambu Connect**, either from **File › Plugins** or from a **Speed Dial** button.
+3. Arrange your plate, then run **Send to Bambu Connect**, either from **File › Plugins** or from a **Speed Dial** favorite (open the Speed Dial with Space, search for `bambu`, and click the bookmark icon to pin it).
 4. Bambu Connect opens with your job. Choose the printer and print.
 
 ## Permissions

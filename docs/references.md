@@ -42,6 +42,7 @@ Paths are in [github.com/OrcaSlicer/OrcaSlicer](https://github.com/OrcaSlicer/Or
 | [`src/slic3r/GUI/Operations/RunStatus.cpp`](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/src/slic3r/GUI/Operations/RunStatus.cpp) | What each slice outcome (`ok`, `error`, `cancelled`, `empty`, `skipped`) means |
 | [`tools/mcp/tests/plugins/`](https://github.com/OrcaSlicer/OrcaSlicer/tree/main/tools/mcp/tests/plugins) | Working plugins that call `orca.host.tools`, including the job-wait pattern |
 | [`sandboxes/*.py`](https://github.com/OrcaSlicer/OrcaSlicer/tree/main/sandboxes) | Example plugins of every capability type |
+| [`src/slic3r/GUI/SpeedDialDialog.cpp`](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/src/slic3r/GUI/SpeedDialDialog.cpp), [`resources/web/dialog/SpeedDial/speeddial.js`](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/web/dialog/SpeedDial/speeddial.js), [`src/slic3r/GUI/Shortcuts.cpp`](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/src/slic3r/GUI/Shortcuts.cpp) | The Speed Dial steps in the README: Space and **Open Speed Dial** open it, Ctrl/⌘+B pins an action, Alt/⌥+digit runs a favorite, 10 favorites at most, the run-plugin question (checked at `8f7fe7b`) |
 | [Releases](https://github.com/OrcaSlicer/OrcaSlicer/releases) | Which version ships an API (compare a path at a tag; see the skill) |
 
 ## OrcaCloud (publishing)
