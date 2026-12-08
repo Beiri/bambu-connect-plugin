@@ -13,6 +13,7 @@ Plugins window shows those notes in its Changelog tab.
 
 - The permission docs now explain what each grant allows in general, which commands and link the
   plugin actually uses, and why OrcaSlicer offers no narrower permission for the job today.
+- The README now shows how to pin **Send to Bambu Connect** to the Speed Dial and run it from there.
 
 ## [0.1.0] - 2026-12-08
 
