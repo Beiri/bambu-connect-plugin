@@ -1,0 +1,21 @@
+# Development tooling only. The plugin's manifest is the PEP 723 block at the top of bambu_connect.py,
+# which is what OrcaSlicer reads; this file is never shipped.
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39" # tests also run on older Pythons; OrcaSlicer itself embeds 3.12
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N", "RUF"]
+ignore = [
+    "RUF001", # “curly quotes” in user-facing messages are intended
+    "SIM105", # explicit try/except/pass reads better than contextlib.suppress here
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bambu_connect", "fake_orca", "scripts"]

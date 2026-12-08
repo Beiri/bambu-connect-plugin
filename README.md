@@ -1,0 +1,117 @@
+# Bambu Connect plugin for OrcaSlicer
+
+Send the plate you sliced in [OrcaSlicer](https://www.orcaslicer.com) straight to
+[Bambu Connect](https://wiki.bambulab.com/en/software/bambu-connect), and print it on a Bambu Lab
+printer in one click.
+
+Bambu Lab printers running authorization-control firmware accept jobs from third-party slicers only
+through Bambu Connect. Without this plugin you export a `.gcode.3mf`, open Bambu Connect and import the
+file by hand. With it, one **Send to Bambu Connect** action does the following:
+
+1. Slices the current plate, if it isn't sliced already.
+2. Exports the plate as a sliced `.gcode.3mf`.
+3. Opens the file in Bambu Connect, using the `bambu-connect://import-file` link that Bambu Lab
+   documents for third-party software.
+
+In Bambu Connect you then choose the printer and start the print.
+
+## Requirements
+
+- OrcaSlicer with Python plugin support. The plugin uses the plugin API's `orca.host.tools`.
+- Bambu Connect installed on the same computer. It runs on Windows and macOS, and on Linux where
+  Bambu Lab ships a build.
+- A Bambu Lab printer profile selected in OrcaSlicer.
+
+The plugin has no dependencies beyond Python's standard library.
+
+## Install
+
+**From OrcaCloud:** open **File › Plugins › Browse plugins**, find **Bambu Connect** and install it.
+
+**From a file:**
+
+1. Download `bambu_connect.py` from the
+   [latest release](https://github.com/OWNER/orcaslicer-bambu-connect/releases/latest).
+2. In OrcaSlicer, open **File › Plugins**, click the arrow next to **Browse plugins**, and choose
+   **Install local plugin**.
+3. Select the downloaded `bambu_connect.py`.
+4. Tick **Activate** for the plugin.
+
+When the plugin loads, OrcaSlicer asks once for the permissions described below. Answer **Yes**.
+
+## Use
+
+1. Select a Bambu Lab printer profile, arrange your plate and pick the plate you want to print.
+2. Run **Send to Bambu Connect**, either from **File › Plugins** (select the action, then **Run**) or
+   from a **Speed Dial** button. Pinning the action to Speed Dial is the quickest way.
+3. Bambu Connect opens with the job. Choose the printer and print.
+
+If the project has several plates, the job is named after the project and the plate, for example
+`Benchy - Plate 2`.
+
+## Settings
+
+Open **File › Plugins › Bambu Connect › Config**.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `warn_non_bambu_printer` | `true` | Ask before sending a plate sliced for a printer that isn't a Bambu Lab model. |
+| `keep_exports` | `10` | How many exported files to keep. Older ones are deleted automatically, from 1 up to 100. |
+
+Exports are stored in OrcaSlicer's data folder, under
+`orca_plugins/plugin_data/bambu_connect/exports/`.
+
+## Permissions
+
+OrcaSlicer checks what each plugin may do. This plugin asks for exactly two things:
+
+| Permission | Why |
+| --- | --- |
+| **Tools** | To slice the current plate and export it, using OrcaSlicer's own Slice and Export commands. |
+| **Process**: `/usr/bin/open` (macOS), `explorer.exe` (Windows) or `xdg-open` (Linux) | To open the `bambu-connect://` link, which starts Bambu Connect. Only this one program, on your platform. |
+
+The plugin makes no network connections and doesn't read files outside its own storage folder.
+OrcaSlicer asks for these permissions again after every plugin update.
+
+## Troubleshooting
+
+- **"Bambu Connect did not open"**: Bambu Connect isn't installed, or the `bambu-connect:` link isn't
+  registered. Install Bambu Connect and try again. The message includes the path of the sliced file,
+  so you can still import it by hand in Bambu Connect.
+- **"OrcaSlicer asked whether this plugin may slice and export for you"**: answer **Yes** in the
+  prompt, then run the action again. You can also review the grants in **File › Plugins ›
+  Bambu Connect › Permissions**.
+- **"The current plate has nothing to print"**: the current plate is empty. Select the plate that holds
+  your model.
+- **Slicing failed**: the message gives OrcaSlicer's reason. Fix the plate as you would before
+  printing normally.
+- **Anything else**: OrcaSlicer writes plugin errors, with tracebacks, to the `log` folder in its data
+  folder (**Help › Show Configuration Folder**). Please attach the relevant lines when you
+  [report an issue](https://github.com/OWNER/orcaslicer-bambu-connect/issues/new/choose).
+
+## Development
+
+The plugin is the single file [`bambu_connect.py`](bambu_connect.py). Its PEP 723 header is the
+manifest OrcaSlicer reads. The tests run outside OrcaSlicer against a fake `orca` module in
+[`tests/fake_orca.py`](tests/fake_orca.py).
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+.venv/bin/ruff check . && .venv/bin/ruff format --check .
+```
+
+To try it in OrcaSlicer without touching your real profile, start OrcaSlicer with a throwaway data
+folder (`--datadir /path/to/scratch`), install `bambu_connect.py` as a local plugin, and use
+**Reload** in the Plugins window after each change. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+rules that keep updates safe for users, and for the release process.
+
+## Disclaimer
+
+This is a community plugin. It is not made, endorsed or supported by Bambu Lab or by the OrcaSlicer
+project. "Bambu Lab" and "Bambu Connect" are trademarks of their owner.
+
+## License
+
+[MIT](LICENSE)
