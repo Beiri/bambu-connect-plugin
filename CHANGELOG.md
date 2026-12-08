@@ -20,6 +20,8 @@ Plugins window shows those notes in its Changelog tab.
 - Old exports are cleaned up automatically, keeping the newest 10 (setting `keep_exports`).
 - Clear messages when Bambu Connect is not installed, including the path of the sliced file so it
   can be imported by hand.
+- Requires OrcaSlicer 2.6 or later (the nightly build today), whose plugin API can slice and export.
+  On older versions the action stops with a message saying so.
 
-[Unreleased]: https://github.com/OWNER/orcaslicer-bambu-connect/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/orcaslicer-bambu-connect/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Beiri/bambu-connect-plugin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Beiri/bambu-connect-plugin/releases/tag/v0.1.0

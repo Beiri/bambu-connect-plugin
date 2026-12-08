@@ -285,6 +285,16 @@ def test_cancel_during_a_job_cancels_it(host, launches, capability):
     assert launches.calls == []
 
 
+def test_orcaslicer_without_host_tools_fails_clearly(host, launches, capability):
+    # OrcaSlicer 2.5.x has Python plugins but not orca.host.tools.
+    del host.tools
+    result = capability.execute()
+    assert result.status is PluginResult.RecoverableError
+    assert "OrcaSlicer 2.6" in result.message
+    assert host.ui.messages == []
+    assert launches.calls == []
+
+
 def test_slice_failure_is_a_recoverable_error(host, launches, capability):
     host.tools.handlers["plate_slice"] = {
         "status": "done",
@@ -358,7 +368,9 @@ def test_unreadable_printer_preset_does_not_block(host, launches, capability):
     assert capability.execute().status is PluginResult.Success
 
 
-def test_bambu_connect_missing_names_the_exported_file(host, launches, capability):
+def test_bambu_connect_missing_names_the_exported_file(host, launches, capability, monkeypatch):
+    # Missing as each platform detects it: Windows by the registry, others by the opener's exit code.
+    monkeypatch.setattr(bc, "windows_handler_registered", lambda: False)
     launches.returncode = 1
     launches.stderr = "No application knows how to open URL"
     result = capability.execute()

@@ -41,19 +41,78 @@ user's installation, so these rules apply:
 
 ## Releasing
 
-1. Bump `version` in the header of `bambu_connect.py`. Use semantic versioning.
-2. Move the `Unreleased` notes in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` entry.
-3. Run `python scripts/release_check.py --tag vX.Y.Z`.
-4. Commit, then tag and push:
+Releases are published from GitHub to [OrcaCloud](https://cloud.orcaslicer.com) by
+[`.github/workflows/release.yml`](.github/workflows/release.yml), which follows OrcaCloud's guide
+[Publish from GitHub](https://cloud.orcaslicer.com/wiki/#publish-from-github). Claude Code users can run
+`/release X.Y.Z` to do the steps below.
+
+### One-time OrcaCloud setup
+
+OrcaCloud publishes only to a plugin listing that already exists, so create it once by hand:
+
+1. Sign in at [cloud.orcaslicer.com](https://cloud.orcaslicer.com) and open **Plugins › Shared**.
+2. Click **+** to create the plugin. Fill in the form:
+   - **Type:** Script.
+   - **Plugin files:** a copy of `bambu_connect.py` named `bambu_connect_any.py`. OrcaCloud requires a
+     target OS suffix such as `_any`.
+   - **Icon:** a PNG, JPG, WEBP or GIF of up to 2 MB.
+   - **Description:** the contents of [`docs/orca-cloud.md`](docs/orca-cloud.md).
+   - **Version:** `0.0.1`. This is a placeholder: every release from GitHub must have a higher version.
+   - **Min. OrcaSlicer version:** `2.6.0`.
+   - **Tags:** `bambu, bambu connect, bambu lab, printing, script`.
+   - **Public plugin:** off for now.
+3. Open the plugin, click **Edit plugin**, and under **GitHub publishing** connect
+   `Beiri/bambu-connect-plugin`. Copy the **Release workflow URL for this plugin**.
+4. Store that URL as a repository **variable**, not a secret: it isn't sensitive, and the workflow
+   authenticates with GitHub's OIDC token.
 
    ```bash
-   git tag vX.Y.Z && git push origin main vX.Y.Z
+   gh variable set ORCACLOUD_PUBLISH_URL --body "https://api.orcaslicer.com/api/v1/plugin-publish/plugins/<id>/releases"
    ```
 
-5. The **Release** workflow checks the tag against the header version and runs the tests. It then
-   creates a GitHub Release with `bambu_connect.py` attached and the changelog entry as notes.
-6. Upload the same `bambu_connect.py` to OrcaCloud as a new version of the plugin. Paste the changelog
-   entry into its release notes, since OrcaSlicer's Changelog tab shows them.
+5. After the first release has published, check the listing, then turn **Public plugin** on.
+
+Until `ORCACLOUD_PUBLISH_URL` is set, releases still go to GitHub. The OrcaCloud job only leaves a
+notice.
+
+### Each release
+
+1. Bump `version` in the header of `bambu_connect.py`. Use semantic versioning.
+2. Move the `Unreleased` notes in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` entry, and update
+   the compare links at the bottom.
+3. Run the checks:
+
+   ```bash
+   .venv/bin/python -m pytest && .venv/bin/ruff check . && .venv/bin/python scripts/release_check.py --tag vX.Y.Z
+   ```
+
+4. Commit and push to `main`.
+5. Create the GitHub Release. Its notes are the changelog entry:
+
+   ```bash
+   gh release create vX.Y.Z --title "Bambu Connect vX.Y.Z" \
+     --notes-file <(.venv/bin/python scripts/release_check.py --notes)
+   ```
+
+   Create it yourself, with `gh` or in the web UI. A release that another workflow creates with
+   `GITHUB_TOKEN` doesn't start the Release workflow.
+6. The **Release** workflow then:
+   - runs the tests;
+   - checks the tag against the plugin version;
+   - attaches `bambu_connect.py` to the release;
+   - publishes `bambu_connect_any.py` to OrcaCloud, with the changelog entry as release notes and
+     `docs/orca-cloud.md` as the listing description.
+
+   Its log shows only the publish status, the version and the risk level from OrcaCloud's automated
+   review.
+
+If the OrcaCloud step fails, its log gives the reason:
+
+| Error | Meaning |
+| --- | --- |
+| `401` | The repository isn't the one connected to the plugin. |
+| Version error | The tag isn't higher than the plugin's current OrcaCloud version. |
+| `503` | An automated check didn't finish. Re-run the job, which is safe. |
 
 Updating a plugin makes OrcaSlicer ask its users for the plugin's permissions again. Mention any new
 permission in the changelog.

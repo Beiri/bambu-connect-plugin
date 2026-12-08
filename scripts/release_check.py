@@ -5,8 +5,9 @@
     python scripts/release_check.py --notes          # print the changelog entry of the header version
 
 Checks that bambu_connect.py starts with a PEP 723 block whose [tool.orcaslicer.plugin] table has
-the fields OrcaSlicer reads (name, description, author, version), and that CHANGELOG.md has an entry
-for that version. Exits non-zero with a message when something is off.
+the fields OrcaSlicer reads (name, description, author, version), that CHANGELOG.md has an entry
+for that version, and that docs/orca-cloud.md (the OrcaCloud listing description) is within
+OrcaCloud's length limits. Exits non-zero with a message when something is off.
 """
 
 from __future__ import annotations
@@ -19,6 +20,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "bambu_connect.py"
 CHANGELOG = ROOT / "CHANGELOG.md"
+DESCRIPTION = ROOT / "docs" / "orca-cloud.md"
+# OrcaCloud's limits for a plugin description sent by the publish workflow (cloud.orcaslicer.com/wiki,
+# "Publish from GitHub" > "Keep the description in the repository").
+DESCRIPTION_MIN_CHARS = 100
+DESCRIPTION_MAX_CHARS = 10_000
 REQUIRED_FIELDS = ("name", "description", "author", "version")
 _FIELD = re.compile(r'^(\w[\w-]*)\s*=\s*"([^"]*)"\s*$')
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")
@@ -69,11 +75,27 @@ def changelog_notes(changelog: str, version: str) -> str:
     return body.strip()
 
 
+def check_description(text: str) -> None:
+    """OrcaCloud refuses a public plugin's description outside these limits, failing the publish."""
+    length = len(text.strip())
+    if length < DESCRIPTION_MIN_CHARS:
+        raise CheckError(
+            f"docs/orca-cloud.md has {length} characters; OrcaCloud needs at least {DESCRIPTION_MIN_CHARS}"
+        )
+    if length > DESCRIPTION_MAX_CHARS:
+        raise CheckError(
+            f"docs/orca-cloud.md has {length} characters; OrcaCloud allows at most {DESCRIPTION_MAX_CHARS}"
+        )
+
+
 def check(tag: str | None = None) -> tuple[dict[str, str], str]:
     fields = plugin_metadata(PLUGIN.read_text(encoding="utf-8"))
     if tag is not None and tag != f"v{fields['version']}":
         raise CheckError(f"tag {tag!r} does not match the plugin version v{fields['version']}")
     notes = changelog_notes(CHANGELOG.read_text(encoding="utf-8"), fields["version"])
+    if not DESCRIPTION.is_file():
+        raise CheckError("docs/orca-cloud.md, the OrcaCloud listing description, is missing")
+    check_description(DESCRIPTION.read_text(encoding="utf-8"))
     return fields, notes
 
 
