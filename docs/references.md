@@ -5,7 +5,9 @@ on. Consult these before changing how the plugin talks to OrcaSlicer, OrcaCloud 
 
 **Last checked: 2026-12-08**, against OrcaSlicer `main` at
 [`69405de`](https://github.com/OrcaSlicer/OrcaSlicer/commit/69405de65f18d0afd9807c1e4dccd80971722378)
-(version `2.6.0-dev`). When you re-check a fact, update this date and the contract it supports.
+(version `2.6.0-dev`). The "no narrower permission" row was checked later the same day, at
+[`8f7fe7b`](https://github.com/OrcaSlicer/OrcaSlicer/commit/8f7fe7b54be74effac0cad498dbeb4c604940c57).
+When you re-check a fact, update this date and the contract it supports.
 
 How to read upstream sources quickly is in
 [`.claude/skills/orca-api-reference/SKILL.md`](../.claude/skills/orca-api-reference/SKILL.md).
@@ -79,6 +81,7 @@ code, [`tests/fake_orca.py`](../tests/fake_orca.py) and this table together.
 | Script `execute()` runs on a worker thread; `orca.host.ui.*` and `orca.host.tools.*` are allowed there, never on the UI thread or in slicing hooks | whole capability | upstream skill `concurrency.md` |
 | `preset_bundle().current_printer_preset().config_value("printer_model")` works off the UI thread; Bambu Lab models start with "Bambu Lab" | `_confirm_printer()` | `PluginHostPresets.cpp` |
 | Process grants name the executable, not its arguments; passing `executable=` keeps a Windows grant from becoming an exact command line; opening `os.devnull` would be audited, so output goes to pipes | `launch_url()`, `opener_permission()` | `plugin-permissions.md` |
+| No narrower permission exists. `orca.host.ui` has no URL opener (`message`, `create_window`, `create_dock_panel`, `create_progress_dialog`, `push_notification`), and `app_open_web_page` takes only `page`: wiki, youtube, plugin_hub. `tools` is a plain boolean, with no per-command grant. `plater().export_3mf_copy()` writes an unsliced project `.3mf` and only on the UI thread. Re-check this before keeping `tools=True` and the opener grant, and switch if a narrower option appears | `register_capabilities()`; the README's and `orca-cloud.md`'s Permissions sections | `PluginHostUi.cpp`, `PluginHostApp.cpp`; `mcp-tools.md` (`app_open_web_page`); `plugin-permissions.md` ("`tools` is granted only by a JSON `true`"), at `8f7fe7b` |
 | `orca.host.plugin.storage()` is read-write without a grant; it is under `orca_plugins/plugin_data/<plugin key>` | `_export()` | upstream skill `packaging.md`, `permissions.md` |
 | Renaming the capability (`get_name()`) or the file stem loses users' config and grants | `CAPABILITY_NAME` | upstream skill `anatomy.md` |
 | OrcaCloud uploads `.py` or `.whl` files with a target OS suffix (`_any.py`) from the checkout. The version is the tag without `v`, semver, and higher than the current one. Changelog ≤ 4000 characters; description 100 to 10,000 characters | `release.yml`, `scripts/release_check.py` | OrcaCloud wiki: Publish from GitHub |

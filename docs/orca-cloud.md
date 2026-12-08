@@ -23,12 +23,14 @@ In Bambu Connect you choose the printer and start the print.
 
 ## Permissions
 
-The plugin asks for only two things:
+The plugin asks for two things. OrcaSlicer's prompt describes everything each grant allows, which is more than the plugin uses:
 
-- **Tools**, to slice and export the plate with OrcaSlicer's own Slice and Export commands.
-- **Process**, to start one program: the system's link opener (`/usr/bin/open` on macOS, `explorer.exe` on Windows, `xdg-open` on Linux). It opens the `bambu-connect://` link that starts Bambu Connect.
+- **Tools.** The grant covers all of OrcaSlicer's tool commands, the ones AI agents use. The plugin calls only five: `app_state`, `plate_slice`, `project_export` (into its own folder), `app_wait`, and `job_cancel` when you cancel.
+- **Process.** The grant lets the plugin start the system's link opener (`/usr/bin/open` on macOS, `explorer.exe` on Windows, `xdg-open` on Linux) with any arguments. The plugin passes it only the `bambu-connect://` link that starts Bambu Connect.
 
 It makes no network connections, and it reads and writes only its own folder in OrcaSlicer's data folder.
+
+These are the smallest grants OrcaSlicer offers for the job today. No OrcaSlicer function lets a plugin open a link without starting a program, and the Tools grant can't be limited to particular commands. If OrcaSlicer adds narrower permissions, the plugin will switch to them. The source is one short Python file, so you can check all of this yourself.
 
 ## Settings
 
