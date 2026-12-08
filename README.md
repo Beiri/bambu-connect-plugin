@@ -17,7 +17,9 @@ In Bambu Connect you then choose the printer and start the print.
 
 ## Requirements
 
-- OrcaSlicer with Python plugin support. The plugin uses the plugin API's `orca.host.tools`.
+- **OrcaSlicer 2.6 or later**, which today means the nightly build. The plugin slices and exports
+  through the plugin API's `orca.host.tools`, which OrcaSlicer 2.5.x doesn't have. On an older
+  version the action stops with a message saying so.
 - Bambu Connect installed on the same computer. It runs on Windows and macOS, and on Linux where
   Bambu Lab ships a build.
 - A Bambu Lab printer profile selected in OrcaSlicer.
@@ -26,12 +28,16 @@ The plugin has no dependencies beyond Python's standard library.
 
 ## Install
 
-**From OrcaCloud:** open **File › Plugins › Browse plugins**, find **Bambu Connect** and install it.
+**From OrcaCloud:**
+
+1. Sign in to [Orca Cloud](https://cloud.orcaslicer.com), using the same account in OrcaSlicer.
+2. In **Plugin Hub**, open **Bambu Connect** and click **Subscribe**.
+3. In OrcaSlicer, open **File › Plugins**, click **Refresh**, and tick **Activate** for the plugin.
 
 **From a file:**
 
 1. Download `bambu_connect.py` from the
-   [latest release](https://github.com/OWNER/orcaslicer-bambu-connect/releases/latest).
+   [latest release](https://github.com/Beiri/bambu-connect-plugin/releases/latest).
 2. In OrcaSlicer, open **File › Plugins**, click the arrow next to **Browse plugins**, and choose
    **Install local plugin**.
 3. Select the downloaded `bambu_connect.py`.
@@ -59,7 +65,8 @@ Open **File › Plugins › Bambu Connect › Config**.
 | `keep_exports` | `10` | How many exported files to keep. Older ones are deleted automatically, from 1 up to 100. |
 
 Exports are stored in OrcaSlicer's data folder, under
-`orca_plugins/plugin_data/bambu_connect/exports/`.
+`orca_plugins/plugin_data/bambu_connect/exports/` for a local install. For an OrcaCloud install, the
+folder is named after the plugin's OrcaCloud id instead of `bambu_connect`.
 
 ## Permissions
 
@@ -87,7 +94,7 @@ OrcaSlicer asks for these permissions again after every plugin update.
   printing normally.
 - **Anything else**: OrcaSlicer writes plugin errors, with tracebacks, to the `log` folder in its data
   folder (**Help › Show Configuration Folder**). Please attach the relevant lines when you
-  [report an issue](https://github.com/OWNER/orcaslicer-bambu-connect/issues/new/choose).
+  [report an issue](https://github.com/Beiri/bambu-connect-plugin/issues/new/choose).
 
 ## Development
 
@@ -106,6 +113,10 @@ To try it in OrcaSlicer without touching your real profile, start OrcaSlicer wit
 folder (`--datadir /path/to/scratch`), install `bambu_connect.py` as a local plugin, and use
 **Reload** in the Plugins window after each change. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
 rules that keep updates safe for users, and for the release process.
+
+[docs/references.md](docs/references.md) lists the official documentation and upstream sources the
+plugin is built on, and the contracts it depends on. [CLAUDE.md](CLAUDE.md) and
+[.claude/skills/](.claude/skills/) help Claude Code work on the project.
 
 ## Disclaimer
 

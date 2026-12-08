@@ -21,3 +21,6 @@ Thumbs.db
 
 # OrcaSlicer test data folders (orca-slicer --datadir)
 .orca-datadir/
+
+# Claude Code personal settings (project skills and CLAUDE.md are shared)
+.claude/settings.local.json

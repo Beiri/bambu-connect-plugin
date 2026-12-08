@@ -65,6 +65,15 @@ def test_changelog_notes_extracts_one_entry():
         rc.changelog_notes(CHANGELOG, "9.9.9")
 
 
+def test_description_length_limits():
+    rc.check_description("x" * 100)
+    rc.check_description("x" * 10_000)
+    with pytest.raises(rc.CheckError, match="at least 100"):
+        rc.check_description("  " + "x" * 99 + "\n\n")
+    with pytest.raises(rc.CheckError, match="at most 10000"):
+        rc.check_description("x" * 10_001)
+
+
 def test_repository_is_release_ready():
     fields, notes = rc.check()
     assert rc.check(f"v{fields['version']}")

@@ -1,35 +1,115 @@
+# Runs when a maintainer publishes a GitHub Release (see CONTRIBUTING.md › Releasing):
+# test, check the tag against the plugin version, attach the plugin file to the release, and
+# publish the new version to OrcaCloud.
+#
+# The trigger is a published release, as OrcaCloud's guide uses. A release created by a workflow's
+# GITHUB_TOKEN would not start this workflow, so create releases yourself (gh release create, or the UI).
 name: Release
 
 on:
-  push:
-    tags: ["v*.*.*"]
+  release:
+    types: [published]
 
 permissions:
   contents: read
+
+env:
+  TAG: ${{ github.event.release.tag_name }}
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
-  release:
+  verify:
     needs: ci
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # create the GitHub Release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check the tag against the plugin version
-        run: python scripts/release_check.py --tag "$GITHUB_REF_NAME"
-      - name: Extract release notes
-        run: python scripts/release_check.py --notes > release-notes.md
-      - name: Create the GitHub Release
+        run: python scripts/release_check.py --tag "$TAG"
+
+  attach:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # upload the release asset
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attach bambu_connect.py for local installs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" bambu_connect.py
-          --title "Bambu Connect $GITHUB_REF_NAME"
-          --notes-file release-notes.md
-          --verify-tag
+        run: gh release upload "$TAG" bambu_connect.py --clobber
+
+  publish-orcacloud:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # OIDC credential OrcaCloud trusts; no stored secret
+      contents: read
+    env:
+      # The Release workflow URL from OrcaCloud's Edit plugin › GitHub publishing, stored as the
+      # repository variable ORCACLOUD_PUBLISH_URL (Settings › Secrets and variables › Actions › Variables).
+      PUBLISH_URL: ${{ vars.ORCACLOUD_PUBLISH_URL }}
+      # OrcaCloud wants a target OS suffix in plugin file names; the repo file keeps its own name,
+      # which is the plugin key of local installs.
+      PLUGIN_FILES: "dist/bambu_connect_any.py"
+      # The listing description, replaced on every release (100 to 10,000 characters).
+      DESCRIPTION_FILE: "docs/orca-cloud.md"
+    steps:
+      - name: Skip unless OrcaCloud publishing is set up
+        if: env.PUBLISH_URL == ''
+        run: echo "::notice::ORCACLOUD_PUBLISH_URL is not set, so nothing was published to OrcaCloud. See CONTRIBUTING.md."
+
+      - uses: actions/checkout@v4
+        if: env.PUBLISH_URL != ''
+
+      - uses: actions/setup-python@v5
+        if: env.PUBLISH_URL != ''
+        with:
+          python-version: "3.12"
+
+      - name: Build the upload
+        if: env.PUBLISH_URL != ''
+        run: |
+          mkdir -p dist
+          cp bambu_connect.py dist/bambu_connect_any.py
+          # CHANGELOG.md is the source of the release notes; OrcaCloud keeps at most 4000 characters.
+          python scripts/release_check.py --notes | head -c 4000 > dist/changelog.md
+
+      # Adapted from OrcaCloud's guide: https://cloud.orcaslicer.com/wiki/#publish-from-github
+      # (changelog read from CHANGELOG.md rather than the release body; description from DESCRIPTION_FILE).
+      - name: Publish release to OrcaCloud
+        if: env.PUBLISH_URL != ''
+        run: |
+          set -euo pipefail
+          oidc_token="$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=orcacloud" | jq -r .value)"
+          version="${TAG#v}"
+          changelog="$(cat dist/changelog.md)"
+          metadata="$(jq -cn --arg version "$version" --arg changelog "$changelog" \
+            --rawfile description "$DESCRIPTION_FILE" --arg description_path "$DESCRIPTION_FILE" \
+            '{version: $version, description: $description, description_path: $description_path} + (if $changelog == "" then {} else {changelog: $changelog} end)')"
+          args=(-F "metadata=$metadata")
+          shopt -s nullglob
+          for file in $PLUGIN_FILES; do
+            args+=(-F "files=@$file")
+          done
+          if [ "${#args[@]}" -eq 1 ]; then
+            echo "No plugin files matched: $PLUGIN_FILES" >&2
+            exit 1
+          fi
+          status="$(curl -sS -o response.json -w '%{http_code}' \
+            -H "Authorization: Bearer $oidc_token" \
+            "${args[@]}" \
+            "$PUBLISH_URL")"
+          if [ "$status" != "201" ]; then
+            echo "Publish failed with HTTP $status" >&2
+            jq -c '.error // .' response.json >&2 || true
+            exit 1
+          fi
+          # The response holds automated-check results meant only for the owner, and this repository's
+          # logs are public: print just the outcome, never response.json.
+          jq -c --arg status "$status" '{status: $status, version, level: .security.level}' response.json

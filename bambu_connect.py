@@ -41,6 +41,9 @@ import orca
 # it. Never rename it after a release.
 CAPABILITY_NAME = "Send to Bambu Connect"
 
+# The first OrcaSlicer release whose plugin API has orca.host.tools (slice and export from a plugin).
+MIN_ORCASLICER_VERSION = "2.6.0"
+
 URL_SCHEME_VERSION = "1.0.0"  # fixed by Bambu Connect's import-file contract
 BAMBU_CONNECT_HELP_URL = "https://wiki.bambulab.com/en/software/bambu-connect"
 EXPORT_SUFFIX = ".gcode.3mf"
@@ -294,6 +297,11 @@ class SendToBambuConnect(orca.script.ScriptPluginCapabilityBase):
             return orca.ExecutionResult.failure(orca.PluginResult.RecoverableError, str(e))
 
     def _send(self, config: dict):
+        if getattr(orca.host, "tools", None) is None:
+            raise _SendError(
+                f"Send to Bambu Connect needs OrcaSlicer {MIN_ORCASLICER_VERSION} (currently the nightly build) "
+                "or later, which lets plugins slice and export. Update OrcaSlicer, then send again."
+            )
         state = self._call_tool("app_state")
         if not state.get("objects"):
             raise _SendError("The project has no objects. Add a model to the plate and send again.")
