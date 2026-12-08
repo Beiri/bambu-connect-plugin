@@ -368,7 +368,9 @@ def test_unreadable_printer_preset_does_not_block(host, launches, capability):
     assert capability.execute().status is PluginResult.Success
 
 
-def test_bambu_connect_missing_names_the_exported_file(host, launches, capability):
+def test_bambu_connect_missing_names_the_exported_file(host, launches, capability, monkeypatch):
+    # Missing as each platform detects it: Windows by the registry, others by the opener's exit code.
+    monkeypatch.setattr(bc, "windows_handler_registered", lambda: False)
     launches.returncode = 1
     launches.stderr = "No application knows how to open URL"
     result = capability.execute()
