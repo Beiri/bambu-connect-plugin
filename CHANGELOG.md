@@ -9,6 +9,11 @@ Plugins window shows those notes in its Changelog tab.
 
 ## [Unreleased]
 
+### Changed
+
+- The permission docs now explain what each grant allows in general, which commands and link the
+  plugin actually uses, and why OrcaSlicer offers no narrower permission for the job today.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
