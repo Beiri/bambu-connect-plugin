@@ -24,8 +24,8 @@ jobs:
     needs: ci
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check the tag against the plugin version
@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: write # upload the release asset
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Attach bambu_connect.py for local installs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,10 +63,10 @@ jobs:
         if: env.PUBLISH_URL == ''
         run: echo "::notice::ORCACLOUD_PUBLISH_URL is not set, so nothing was published to OrcaCloud. See CONTRIBUTING.md."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.PUBLISH_URL != ''
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: env.PUBLISH_URL != ''
         with:
           python-version: "3.12"
