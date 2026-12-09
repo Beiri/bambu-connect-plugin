@@ -58,7 +58,9 @@ OrcaCloud publishes only to a plugin listing that already exists, so create it o
    - **Type:** Script.
    - **Plugin files:** a copy of `bambu_connect.py` named `bambu_connect_any.py`. OrcaCloud requires a
      target OS suffix such as `_any`.
-   - **Icon:** a PNG, JPG, WEBP or GIF of up to 2 MB.
+   - **Icon:** [`docs/icon.png`](docs/icon.png) (320×320, the size OrcaCloud stores). Its source is
+     [`docs/icon.svg`](docs/icon.svg); after editing it, run `swift scripts/render_icon.swift` on
+     macOS to update the PNG.
    - **Description:** the contents of [`docs/orca-cloud.md`](docs/orca-cloud.md).
    - **Version:** `0.0.1`. This is a placeholder: every release from GitHub must have a higher version.
    - **Min. OrcaSlicer version:** `2.6.0`.
