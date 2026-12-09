@@ -9,6 +9,8 @@ Plugins window shows those notes in its Changelog tab.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Fixed
 
 - **Windows:** Send to Bambu Connect opened a File Explorer window instead of Bambu Connect. The
@@ -39,5 +41,6 @@ First release.
 - Requires OrcaSlicer 2.6 or later (the nightly build today), whose plugin API can slice and export.
   On older versions the action stops with a message saying so.
 
-[Unreleased]: https://github.com/Beiri/bambu-connect-plugin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Beiri/bambu-connect-plugin/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Beiri/bambu-connect-plugin/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Beiri/bambu-connect-plugin/releases/tag/v0.1.0
