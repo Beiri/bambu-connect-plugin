@@ -5,7 +5,7 @@
 # name = "Handoff for Bambu Connect"
 # description = "Slices the current plate and opens it in Bambu Connect, ready to print on a Bambu Lab printer."
 # author = "Beiri"
-# version = "0.1.0"
+# version = "0.1.1"
 # ///
 """Handoff for Bambu Connect: an OrcaSlicer plugin.
 
