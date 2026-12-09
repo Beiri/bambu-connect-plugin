@@ -147,6 +147,17 @@ def opener_permission(platform: str | None = None) -> str:
     return opener_command("", platform)[0]
 
 
+def success_message(name: str, platform: str | None = None) -> str:
+    """What to tell the user once the import link was handed to Bambu Connect."""
+    message = f"Opened “{name}” in Bambu Connect. Choose the printer there and start the print."
+    if (platform or sys.platform) == "darwin":
+        # Bambu Connect on macOS drops an import link that starts it from closed (seen in 2.6.0-beta.0).
+        message += (
+            "\n\nIf Bambu Connect was closed, it may open without the job. Once it has finished starting, send again."
+        )
+    return message
+
+
 def windows_handler_registered() -> bool:
     """Whether a ``bambu-connect:`` URL handler is registered (Windows only; True elsewhere)."""
     try:
@@ -332,10 +343,7 @@ class SendToBambuConnect(orca.script.ScriptPluginCapabilityBase):
                 f"Bambu Connect did not open: {failure}.\n\nInstall Bambu Connect ({BAMBU_CONNECT_HELP_URL}), "
                 f"or import the sliced file in Bambu Connect yourself:\n{path}"
             )
-        return orca.ExecutionResult.success(
-            f"Opened “{name}” in Bambu Connect. Choose the printer there and start the print.",
-            json.dumps({"path": str(path), "url": url}),
-        )
+        return orca.ExecutionResult.success(success_message(name), json.dumps({"path": str(path), "url": url}))
 
     # ---- steps ------------------------------------------------------------------------------------
 
