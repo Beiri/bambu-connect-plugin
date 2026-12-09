@@ -148,6 +148,8 @@ python3 -m venv .venv
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 ```
 
+On Windows, the commands differ: see [CONTRIBUTING.md](CONTRIBUTING.md#setup).
+
 To try it in OrcaSlicer without touching your real profile, start OrcaSlicer with a throwaway data
 folder (`--datadir /path/to/scratch`), install `bambu_connect.py` as a local plugin, and use
 **Reload** in the Plugins window after each change. See [CONTRIBUTING.md](CONTRIBUTING.md) for the

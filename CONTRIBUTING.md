@@ -10,12 +10,28 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 ```
 
+On Windows, install Python 3.12 if you don't have it (`winget install Python.Python.3.12`), then
+run this in PowerShell. A Windows venv keeps its programs in `.venv\Scripts`, not `.venv/bin`:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -r requirements-dev.txt
+```
+
 Before you open a pull request, run:
 
 ```bash
 .venv/bin/python -m pytest
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\python -m pytest
+.venv\Scripts\ruff check .
+.venv\Scripts\ruff format --check .
 ```
 
 CI runs the same checks on Windows, macOS and Linux.
@@ -102,7 +118,8 @@ notice.
 
    Create it yourself, with `gh` or in the web UI. A release that another workflow creates with
    `GITHUB_TOKEN` doesn't start the Release workflow. Run the command in bash: Windows PowerShell
-   writes files with a byte-order mark, which breaks the first heading of the notes.
+   writes files with a byte-order mark, which breaks the first heading of the notes. On Windows, use
+   Git Bash and write `.venv/Scripts/python` where these steps say `.venv/bin/python`.
 6. The **Release** workflow then:
    - runs the tests;
    - checks the tag against the plugin version;
