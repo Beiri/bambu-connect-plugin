@@ -91,16 +91,18 @@ notice.
    .venv/bin/python -m pytest && .venv/bin/ruff check . && .venv/bin/python scripts/release_check.py --tag vX.Y.Z
    ```
 
-4. Commit and push to `main`.
-5. Create the GitHub Release. Its notes are the changelog entry:
+4. Commit `Release vX.Y.Z` on a branch and open a pull request. `main` accepts changes only through
+   a pull request whose checks pass. When they pass, squash-merge it.
+5. After the merge, create the GitHub Release. Its notes are the changelog entry:
 
    ```bash
-   gh release create vX.Y.Z --title "Handoff for Bambu Connect vX.Y.Z" \
+   gh release create vX.Y.Z --target main --title "Handoff for Bambu Connect vX.Y.Z" \
      --notes-file <(.venv/bin/python scripts/release_check.py --notes)
    ```
 
    Create it yourself, with `gh` or in the web UI. A release that another workflow creates with
-   `GITHUB_TOKEN` doesn't start the Release workflow.
+   `GITHUB_TOKEN` doesn't start the Release workflow. Run the command in bash: Windows PowerShell
+   writes files with a byte-order mark, which breaks the first heading of the notes.
 6. The **Release** workflow then:
    - runs the tests;
    - checks the tag against the plugin version;
