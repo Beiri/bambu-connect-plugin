@@ -119,6 +119,10 @@ OrcaSlicer asks for these permissions again after every plugin update.
 - **"Bambu Connect did not open"**: Bambu Connect isn't installed, or the `bambu-connect:` link isn't
   registered. Install Bambu Connect and try again. The message includes the path of the sliced file,
   so you can still import it by hand in Bambu Connect.
+- **Bambu Connect opens, but without the job** (macOS): this happens when Bambu Connect was closed.
+  It starts, but drops the file it was asked to import. Once it has finished starting, run **Send to
+  Bambu Connect** again. Leaving Bambu Connect open avoids it. This is a Bambu Connect bug, seen in
+  version 2.6.0-beta.0, that the plugin can't fix.
 - **"OrcaSlicer asked whether this plugin may slice and export for you"**: answer **Yes** in the
   prompt, then run the action again. You can also review the grants in **File › Plugins ›
   Handoff for Bambu Connect › Permissions**.

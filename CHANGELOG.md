@@ -11,6 +11,10 @@ Plugins window shows those notes in its Changelog tab.
 
 ### Changed
 
+- On macOS, the success message now says to send again if Bambu Connect was closed and opened without
+  the job. Bambu Connect drops a file it is asked to import while it starts up. The README's
+  Troubleshooting section explains it.
+
 - The permission docs now explain what each grant allows in general, which commands and link the
   plugin actually uses, and why OrcaSlicer offers no narrower permission for the job today.
 - The README now shows how to pin **Send to Bambu Connect** to the Speed Dial and run it from there.

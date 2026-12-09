@@ -116,6 +116,20 @@ def test_opener_command_per_platform(monkeypatch):
     assert bc.opener_permission("darwin") == "/usr/bin/open"
 
 
+@pytest.mark.parametrize("platform", ["win32", "linux"])
+def test_success_message_names_the_job(platform):
+    assert bc.success_message("Benchy", platform) == (
+        "Opened “Benchy” in Bambu Connect. Choose the printer there and start the print."
+    )
+
+
+def test_success_message_on_macos_says_to_send_again_after_a_cold_start():
+    message = bc.success_message("Benchy", "darwin")
+    assert message.startswith(bc.success_message("Benchy", "linux"))
+    assert "was closed" in message
+    assert "send again" in message
+
+
 def test_registration_declares_only_tools_and_this_platforms_opener(host):
     bc.BambuConnectPlugin().register_capabilities()
     assert fake_orca.requested_permissions == [{"tools": True, "process": [bc.opener_permission()]}]
@@ -257,6 +271,7 @@ def test_send_slices_exports_and_opens_bambu_connect(host, launches, capability)
     assert argv == [bc.opener_permission(), data["url"]]
     assert _query(data["url"]) == {"path": path, "name": "Benchy", "version": "1.0.0"}
     assert host.ui.messages == []
+    assert result.message == bc.success_message("Benchy")
 
 
 def test_send_waits_for_running_jobs(host, launches, capability):
