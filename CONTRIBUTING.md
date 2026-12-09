@@ -95,7 +95,7 @@ notice.
 5. Create the GitHub Release. Its notes are the changelog entry:
 
    ```bash
-   gh release create vX.Y.Z --title "Bambu Connect vX.Y.Z" \
+   gh release create vX.Y.Z --title "Handoff for Bambu Connect vX.Y.Z" \
      --notes-file <(.venv/bin/python scripts/release_check.py --notes)
    ```
 
