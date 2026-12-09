@@ -159,8 +159,35 @@ def test_launch_url_on_windows_checks_handler_and_ignores_exit_code(launches, mo
     assert launches.calls == []
 
     monkeypatch.setattr(bc, "windows_handler_registered", lambda: True)
+    monkeypatch.setenv("SYSTEMROOT", "D:\\Win")
     launches.returncode = 1  # explorer.exe's usual exit code
-    assert bc.launch_url("bambu-connect://x", "win32") is None
+    assert bc.launch_url("bambu-connect://x?a=b", "win32") is None
+    ((args, kwargs),) = launches.calls
+    assert args == '"D:\\Win\\explorer.exe" "bambu-connect://x?a=b"'
+    assert kwargs["executable"] == "D:\\Win\\explorer.exe"
+
+
+def test_opener_args_quote_the_url_only_on_windows(monkeypatch):
+    # explorer.exe opens a folder window instead of the link when the link is unquoted and has "=".
+    monkeypatch.setenv("SYSTEMROOT", "D:\\Win")
+    url = bc.build_import_url("C:\\Users\\Ann\\Benchy.gcode.3mf", "Benchy")
+    assert bc.opener_args(url, "win32") == f'"D:\\Win\\explorer.exe" "{url}"'
+    assert bc.opener_args(url, "linux") == ["xdg-open", url]
+
+
+@pytest.mark.parametrize(
+    ("arg", "quoted"),
+    [
+        ("plain", '"plain"'),
+        ("a b", '"a b"'),
+        ('say "hi"', '"say \\"hi\\""'),
+        ('back\\"slash', '"back\\\\\\"slash"'),
+        ("C:\\dir\\", '"C:\\dir\\\\"'),
+        ("C:\\dir\\file", '"C:\\dir\\file"'),
+    ],
+)
+def test_quote_windows_arg_follows_the_c_runtime_rules(arg, quoted):
+    assert bc.quote_windows_arg(arg) == quoted
 
 
 def test_launch_url_treats_timeout_as_launched_and_propagates_permission_errors(launches):
@@ -267,8 +294,9 @@ def test_send_slices_exports_and_opens_bambu_connect(host, launches, capability)
     assert os.path.basename(path).startswith("Benchy-")
     assert os.path.getsize(path) > 0
 
-    ((argv, _kwargs),) = launches.calls
-    assert argv == [bc.opener_permission(), data["url"]]
+    ((args, kwargs),) = launches.calls
+    assert args == bc.opener_args(data["url"])
+    assert kwargs["executable"] == bc.opener_permission()
     assert _query(data["url"]) == {"path": path, "name": "Benchy", "version": "1.0.0"}
     assert host.ui.messages == []
     assert result.message == bc.success_message("Benchy")

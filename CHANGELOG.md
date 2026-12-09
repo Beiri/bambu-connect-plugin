@@ -9,6 +9,11 @@ Plugins window shows those notes in its Changelog tab.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Windows:** Send to Bambu Connect opened a File Explorer window instead of Bambu Connect. The
+  import link now reaches Bambu Connect. No permission changes.
+
 ## [0.1.0] - 2026-12-08
 
 First release.

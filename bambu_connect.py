@@ -142,6 +142,27 @@ def opener_command(url: str, platform: str | None = None) -> list[str]:
     return [LINUX_XDG_OPEN, url]
 
 
+def quote_windows_arg(arg: str) -> str:
+    """``arg`` in double quotes, escaped by the Microsoft C runtime's command-line rules."""
+    arg = re.sub(r'(\\*)"', r'\1\1\\"', arg)  # double the backslashes before a quote, then escape it
+    arg = re.sub(r"(\\+)$", r"\1\1", arg)  # and those before the closing quote
+    return f'"{arg}"'
+
+
+def opener_args(url: str, platform: str | None = None) -> list[str] | str:
+    """What to pass to ``subprocess.run`` to open ``url``: an argv, or on Windows a command line.
+
+    subprocess quotes only arguments with spaces, but explorer.exe reads an unquoted URL containing
+    ``=`` as something other than a URL and opens a folder window instead, so on Windows every
+    argument is quoted.
+    """
+    platform = platform or sys.platform
+    argv = opener_command(url, platform)
+    if platform.startswith("win"):
+        return " ".join(quote_windows_arg(arg) for arg in argv)
+    return argv
+
+
 def opener_permission(platform: str | None = None) -> str:
     """The process target to declare: the opener executable, which the audit hook names on its own."""
     return opener_command("", platform)[0]
@@ -236,10 +257,11 @@ def launch_url(url: str, platform: str | None = None) -> str | None:
         return "Bambu Connect is not installed (no bambu-connect: link handler is registered)"
     argv = opener_command(url, platform)
     try:
-        # executable= names the program explicitly, so the permission grant covers it whatever the URL.
-        # Output goes to pipes rather than os.devnull, whose opening the permission hook would audit.
+        # executable= names the program explicitly, so the permission grant covers it whatever the URL,
+        # also when Windows gets a command line. Output goes to pipes rather than os.devnull, whose
+        # opening the permission hook would audit.
         done = subprocess.run(
-            argv,
+            opener_args(url, platform),
             executable=argv[0],
             capture_output=True,
             text=True,
