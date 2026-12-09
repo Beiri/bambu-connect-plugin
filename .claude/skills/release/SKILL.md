@@ -52,7 +52,7 @@ Create the release yourself, not from a workflow. A release created with a workf
 doesn't start the Release workflow.
 
 ```bash
-gh release create "v$ARGUMENTS" --target main --title "Bambu Connect v$ARGUMENTS" \
+gh release create "v$ARGUMENTS" --target main --title "Handoff for Bambu Connect v$ARGUMENTS" \
   --notes-file <(.venv/bin/python scripts/release_check.py --notes)
 ```
 
