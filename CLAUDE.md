@@ -14,6 +14,18 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt   # once
 .venv/bin/python scripts/release_check.py [--tag vX.Y.Z | --notes]        # manifest, changelog, description
 ```
 
+On Windows the venv's programs are in `.venv/Scripts` (`.venv\Scripts` in PowerShell), not
+`.venv/bin`. Create it with `py -3.12 -m venv .venv`, then run the same commands with that path:
+
+```powershell
+.venv\Scripts\pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest
+.venv\Scripts\ruff check . ; .venv\Scripts\ruff format --check .
+.venv\Scripts\python scripts/release_check.py [--tag vX.Y.Z | --notes]
+```
+
+This applies to every `.venv/bin/...` command in this repo's docs and skills, including `/release`.
+
 The local Python may be older than OrcaSlicer's embedded 3.12, and CI runs 3.12. Keep code
 3.9-compatible: `from __future__ import annotations`, and no `match` or other 3.10+ syntax.
 
