@@ -31,7 +31,7 @@ The plugin has no dependencies beyond Python's standard library.
 **From OrcaCloud:**
 
 1. Sign in to [Orca Cloud](https://cloud.orcaslicer.com), using the same account in OrcaSlicer.
-2. In **Plugin Hub**, open **Bambu Connect** and click **Subscribe**.
+2. In **Plugin Hub**, open **Handoff for Bambu Connect** and click **Subscribe**.
 3. In OrcaSlicer, open **File › Plugins**, click **Refresh**, and tick **Activate** for the plugin.
 
 **From a file:**
