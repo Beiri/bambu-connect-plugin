@@ -1,0 +1,15 @@
+# Keeps the actions used in .github/workflows up to date, including security fixes.
+# The plugin itself has no dependencies (standard library only), so there is no other ecosystem
+# to watch; requirements-dev.txt only sets minimum versions of the dev tools.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # One pull request for all action updates instead of one per action.
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"

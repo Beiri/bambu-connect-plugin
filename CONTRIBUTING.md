@@ -1,6 +1,7 @@
 # Contributing
 
-Thanks for helping. Issues and pull requests are welcome.
+Thanks for helping. Issues and pull requests are welcome. Report security problems privately
+instead, as [SECURITY.md](SECURITY.md) describes.
 
 ## Setup
 

@@ -128,7 +128,8 @@ OrcaSlicer asks for these permissions again after every plugin update.
   printing normally.
 - **Anything else**: OrcaSlicer writes plugin errors, with tracebacks, to the `log` folder in its data
   folder (**Help › Show Configuration Folder**). Please attach the relevant lines when you
-  [report an issue](https://github.com/Beiri/bambu-connect-plugin/issues/new/choose).
+  [report an issue](https://github.com/Beiri/bambu-connect-plugin/issues/new/choose). For a security
+  problem, follow [SECURITY.md](SECURITY.md) instead.
 
 ## Development
 
