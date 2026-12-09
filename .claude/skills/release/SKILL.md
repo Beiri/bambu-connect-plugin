@@ -43,18 +43,29 @@ delete tags or edit published releases without asking.
    .venv/bin/python scripts/release_check.py --notes
    ```
 
-5. Show the user the diff and the release notes. **Ask before committing and pushing.** Then commit
-   `Release v$ARGUMENTS`, ending with the attribution line, and push `main`.
+5. Show the user the diff and the release notes. **Ask before committing and pushing.**
+6. `main` takes changes only through a pull request whose checks pass, so a direct push is rejected.
+   Commit `Release v$ARGUMENTS`, ending with the attribution line, on a branch
+   `release/v$ARGUMENTS`, push it and open a PR titled `Release v$ARGUMENTS`. Watch its checks with
+   `gh pr checks <number> --watch`. When they pass, squash-merge it with
+   `gh pr merge <number> --squash --delete-branch`, then switch to `main` and pull. If a check fails,
+   stop and report it.
 
 ## 3. Publish
 
 Create the release yourself, not from a workflow. A release created with a workflow's `GITHUB_TOKEN`
-doesn't start the Release workflow.
+doesn't start the Release workflow. Create it only after the release PR is merged, so the tag lands
+on the release commit.
 
 ```bash
 gh release create "v$ARGUMENTS" --target main --title "Handoff for Bambu Connect v$ARGUMENTS" \
   --notes-file <(.venv/bin/python scripts/release_check.py --notes)
 ```
+
+Run it in bash. If you write the notes to a file in Windows PowerShell instead, `Out-File` and
+`Set-Content -Encoding utf8` add a byte-order mark, which breaks the first heading on GitHub.
+Afterwards, check that the body starts with `###`:
+`gh release view "v$ARGUMENTS" --json body --jq '.body[0:3]'`.
 
 Then follow the Release workflow:
 
